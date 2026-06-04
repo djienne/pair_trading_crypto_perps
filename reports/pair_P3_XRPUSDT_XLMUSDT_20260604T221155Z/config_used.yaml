@@ -1,0 +1,139 @@
+strategy_id: CETUS-8_LOCKED
+locked: true
+calendar:
+  timezone: UTC
+  data_start: '2020-01-01 00:00:00'
+  trading_start: '2021-01-04 00:00:00'
+  trading_end: '2025-12-31 23:00:00'
+  terminal_liquidation_time: '2026-01-01 00:00:00'
+  no_new_entries_after: '2025-12-21 23:00:00'
+  bar_frequency: 1h
+  formation_weekday: MONDAY
+  formation_time: 00:00:00
+venue:
+  exchange: BINANCE
+  instrument_type: USDT_M_PERPETUAL_FUTURES
+  account_currency: USDT
+symbols:
+- BTCUSDT
+- ETHUSDT
+- LTCUSDT
+- BCHUSDT
+- XRPUSDT
+- XLMUSDT
+- ETCUSDT
+- BNBUSDT
+- ADAUSDT
+- DOTUSDT
+- SOLUSDT
+- AVAXUSDT
+- OPUSDT
+- ARBUSDT
+pairs:
+  P1:
+    A: ETHUSDT
+    A_name: ETH
+    B: BTCUSDT
+    B_name: BTC
+  P2:
+    A: LTCUSDT
+    A_name: LTC
+    B: BCHUSDT
+    B_name: BCH
+  P3:
+    A: XRPUSDT
+    A_name: XRP
+    B: XLMUSDT
+    B_name: XLM
+  P4:
+    A: ETCUSDT
+    A_name: ETC
+    B: ETHUSDT
+    B_name: ETH
+  P5:
+    A: BNBUSDT
+    A_name: BNB
+    B: ETHUSDT
+    B_name: ETH
+  P6:
+    A: ADAUSDT
+    A_name: ADA
+    B: DOTUSDT
+    B_name: DOT
+  P7:
+    A: SOLUSDT
+    A_name: SOL
+    B: AVAXUSDT
+    B_name: AVAX
+  P8:
+    A: OPUSDT
+    A_name: OP
+    B: ARBUSDT
+    B_name: ARB
+formation:
+  min_history_days: 365
+  window_days: 180
+  volume_lookback_days: 30
+  median_hourly_quote_volume_min: 250000.0
+  p05_hourly_quote_volume_min: 50000.0
+  median_spread_bps_max: 8.0
+  bookticker_hourly_coverage_min: 0.95
+  max_consecutive_price_gap_hours: 3
+  beta_min: 0.25
+  beta_max: 4.0
+  adf_lags: 24
+  adf_regression: c
+  adf_autolag: null
+  holm_alpha: 0.05
+  johansen_det_order: 0
+  johansen_k_ar_diff: 24
+  johansen_trace_column: 95%
+  half_life_min_hours: 12
+  half_life_max_hours: 120
+  beta_stability_ratio_min: 0.75
+  beta_stability_ratio_max: 1.25
+  spread_vol_to_cost_min: 3.0
+kalman:
+  delta: 0.001
+  p0_diagonal: 1.0
+  z_window_hours: 168
+  z_cap_abs: 6.0
+trading:
+  max_active_pairs: 4
+  one_pair_per_symbol: true
+  entry_z_abs: 2.25
+  exit_z_abs: 0.0
+  stop_z_abs: 4.0
+  pair_loss_stop_equity_fraction: 0.03
+  min_time_stop_hours: 48
+  max_time_stop_hours: 240
+  time_stop_half_life_multiplier: 4.0
+  cooldown_hours: 24
+  execute_next_hour_open: true
+  allow_rehedging: false
+  allow_partial_entries: false
+sizing:
+  lookback_days: 60
+  var_confidence_z: 2.33
+  pair_var_budget_equity_fraction: 0.024
+  pair_gross_cap_equity_fraction: 1.0
+  portfolio_gross_cap_equity_fraction: 1.0
+  per_asset_abs_exposure_cap_equity_fraction: 0.35
+costs:
+  fee_and_slippage_bps_per_leg_per_execution: 10.0
+diagnostics:
+  cpcv_blocks: 12
+  cpcv_test_blocks: 2
+  cpcv_purge_days: 10
+  cpcv_embargo_days: 2
+  synthetic_ou_paths_per_pair_week: 10000
+deployment_hurdles:
+  annualized_sharpe_min: 1.0
+  psr_0_min: 0.975
+  dsr_min: 0.95
+  max_drawdown_abs_max: 0.15
+  return_on_cost_min: 2.0
+  abs_corr_btc_max: 0.25
+  abs_corr_eth_max: 0.25
+  median_cpcv_sharpe_min: 0.75
+  p25_cpcv_sharpe_min: 0.0

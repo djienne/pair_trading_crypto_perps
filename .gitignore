@@ -1,0 +1,20 @@
+# Market data — raw Binance archives are ~14 GB and clean parquet is regenerable
+# via the download/normalize pipeline. Never commit.
+/data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Locked run output (regenerable from the CLI pipeline)
+/runs/
+
+# Research run directories are regenerable and bulky (~550 MB across 100+ runs).
+# The single curated headline run is force-added so the README references resolve;
+# everything else is ignored.
+/reports/pair_*/

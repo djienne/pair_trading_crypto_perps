@@ -1,0 +1,1 @@
+"""Custom event-driven backtester."""
