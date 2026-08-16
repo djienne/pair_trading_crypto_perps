@@ -18,3 +18,10 @@ venv/
 # The single curated headline run is force-added so the README references resolve;
 # everything else is ignored.
 /reports/pair_*/
+
+# Secrets — the real .env must never be committed.
+.env
+.env.*
+
+# ...but the placeholder template must stay tracked.
+!.env.example
